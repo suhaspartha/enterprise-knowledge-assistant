@@ -1,0 +1,26 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg15-bookworm
+    container_name: eka-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: eka
+      POSTGRES_USER: eka
+      POSTGRES_PASSWORD: eka
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eka -d eka"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
